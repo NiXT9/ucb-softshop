@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SoftShop – лицензионные антивирусы Kaspersky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#00A88E; --teal-deep:#007F6B; --ink:#1F2A30; --slate:#4A5A60; --mist:#EEF6F4; --line:#D5E3E0;
+  --bg:#FFFFFF; --surface:#FFFFFF; --alert:#C0504D; --on-teal:#FFFFFF;
+  color-scheme: light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --ink:#E6EEEC; --slate:#A9BBB7; --mist:#1B2A2E; --line:#2C3D41; --bg:#11191C; --surface:#172226; --teal:#1EC2A6; --teal-deep:#5ED8C3; --on-teal:#0B1F1B; color-scheme:dark; }
+}
+:root[data-theme="dark"]{ --ink:#E6EEEC; --slate:#A9BBB7; --mist:#1B2A2E; --line:#2C3D41; --bg:#11191C; --surface:#172226; --teal:#1EC2A6; --teal-deep:#5ED8C3; --on-teal:#0B1F1B; color-scheme:dark; }
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,"Segoe UI",Arial,sans-serif}
+a{color:var(--teal-deep)}
+img,svg{max-width:100%}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.3px}
+.logo svg{width:28px;height:28px}
+nav.menu{display:flex;gap:4px;flex-wrap:wrap}
+nav.menu a{padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--slate);font-weight:500;font-size:15px}
+nav.menu a[aria-current="page"]{color:var(--ink);background:var(--mist)}
+.phone{margin-left:auto;font-weight:700;white-space:nowrap;color:var(--ink);text-decoration:none}
+.cartbtn{position:relative;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:500}
+.cartbtn b{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--teal);color:var(--on-teal);font-size:13px}
+.burger{display:none}
+@media (max-width:860px){ nav.menu{display:none} nav.menu.open{display:flex;position:absolute;left:0;right:0;top:64px;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 20px} .burger{display:block;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 10px} .phone{display:none} .cartbtn{margin-left:auto} }
+main{min-height:60vh}
+section.view{display:none;padding:40px 0 64px}
+section.view.on{display:block}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.08;letter-spacing:-1px;margin:0 0 16px;font-weight:900}
+h2{font-size:28px;line-height:1.2;margin:0 0 16px;letter-spacing:-.4px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.muted{color:var(--slate)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 20px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--teal);color:var(--on-teal)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+@media (max-width:860px){.hero{grid-template-columns:1fr}}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.mail{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 40px -24px rgba(0,80,70,.45)}
+.mail .from{display:flex;justify-content:space-between;color:var(--slate);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.key{font:700 clamp(18px,2.6vw,24px)/1.3 Roboto,Arial,sans-serif;letter-spacing:2px;background:var(--mist);border-radius:12px;padding:16px;text-align:center;color:var(--ink);word-break:break-all}
+.timer{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--slate)}
+.timer .dot{width:10px;height:10px;border-radius:50%;background:var(--teal)}
+.pros{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+@media (max-width:860px){.pros{grid-template-columns:1fr 1fr}}
+.pros strong{display:block;font-size:17px;margin-bottom:4px}
+/* catalog */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.box{height:120px;border-radius:12px;display:flex;align-items:flex-end;justify-content:space-between;padding:14px;color:#fff;font-weight:900;font-size:20px;letter-spacing:-.3px}
+.devices{display:flex;gap:4px;align-items:center;color:var(--slate);font-size:14px}
+.devices i{width:12px;height:16px;border:2px solid var(--teal);border-radius:3px;display:inline-block}
+.price{font-size:24px;font-weight:900}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.card a.name{color:var(--ink);text-decoration:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500}
+.chip[aria-pressed="true"]{border-color:var(--teal);background:var(--mist)}
+/* product */
+.crumbs{font-size:14px;color:var(--slate);margin-bottom:18px}
+.crumbs a{color:var(--slate)}
+.pgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}}
+.pbox{height:300px;font-size:30px}
+table.spec{border-collapse:collapse;width:100%;margin:16px 0}
+table.spec td{padding:9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+table.spec td:first-child{color:var(--slate);width:42%}
+.buyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:10px}
+/* info pages */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--mist);border-radius:16px;padding:20px}
+.req{font-size:14px;color:var(--slate);border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+/* dashboard */
+.gadgets{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:860px){.gadgets{grid-template-columns:1fr}}
+.gadget{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--surface)}
+.gadget label{display:block;font-size:14px;color:var(--slate);margin:10px 0 4px}
+.gadget input,.gadget select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.big{font-size:44px;font-weight:900;line-height:1;letter-spacing:-1px}
+.meter{height:10px;border-radius:6px;background:var(--mist);overflow:hidden;margin-top:12px}
+.meter span{display:block;height:100%;width:0;background:var(--teal);transition:width .25s}
+.cal{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:8px}
+.cal b{white-space:nowrap}
+/* survey */
+.q{border:0;padding:0;margin:0 0 22px}
+.q legend{font-weight:700;margin-bottom:8px;font-size:17px}
+.q label{display:flex;gap:10px;align-items:center;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;max-width:520px}
+.q label:has(input:checked){border-color:var(--teal);background:var(--mist)}
+.notice{padding:14px 16px;border-radius:12px;background:var(--mist);margin-top:14px}
+.results .r{margin:10px 0}
+.results .r div{display:flex;justify-content:space-between;font-size:14px}
+/* cart */
+dialog{border:0;border-radius:18px;padding:0;max-width:440px;width:calc(100% - 32px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(10,20,22,.45)}
+.dlg{padding:22px}
+.citem{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.citem button{border:0;background:none;color:var(--alert);cursor:pointer}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--slate);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:500;display:none;z-index:20}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="SoftShop, на главную">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7L16 2z" fill="#00A88E"/><path d="m10.5 16 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SoftShop
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Меню</button>
+    <nav class="menu" id="menu" aria-label="Разделы">
+      <a href="#catalog">Каталог</a>
+      <a href="#delivery">Доставка и оплата</a>
+      <a href="#about">О компании</a>
+      <a href="#dashboard">Информационная панель</a>
+      <a href="#survey">Опрос</a>
+    </nav>
+    <a class="phone" href="tel:+74950000000">+7 495 000-00-00</a>
+    <button class="cartbtn" id="cartbtn">Корзина<b id="ccount">0</b></button>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Ключ Kaspersky у вас на почте через минуту после оплаты</h1>
+      <p class="muted">Официальный партнёр «Лаборатории Касперского». Продаём электронные лицензии для дома и офиса, помогаем установить и напоминаем о продлении.</p>
+      <div class="actions">
+        <a class="btn primary" href="#catalog">Выбрать защиту</a>
+        <a class="btn ghost" href="#kaspersky-standard">Хит продаж – Standard за 1 590 ₽</a>
+      </div>
+    </div>
+    <div class="mail" aria-label="Пример письма с ключом">
+      <div class="from"><span>SoftShop · ваш заказ № 104 218</span><span id="clock">сейчас</span></div>
+      <div class="muted" style="font-size:14px;margin-bottom:8px">Kaspersky Standard · 3 устройства · 1 год</div>
+      <div class="key" id="demoKey">•••••-•••••-•••••-•••••</div>
+      <div class="timer"><span class="dot"></span><span id="demoTimer">Код формируется…</span></div>
+    </div>
+  </div>
+  <div class="pros">
+    <div><strong>Код за 1 минуту</strong><span class="muted">Автоматическая выдача после оплаты, днём и ночью</span></div>
+    <div><strong>Гарантия активации</strong><span class="muted">Не активировался – заменим код или вернём деньги</span></div>
+    <div><strong>Электронный чек</strong><span class="muted">По 54-ФЗ на e-mail сразу после покупки</span></div>
+    <div><strong>Для бизнеса</strong><span class="muted">Оплата по счёту и закрывающие документы через ЭДО</span></div>
+  </div>
+  <h2 style="margin-top:56px">Популярные тарифы</h2>
+  <div class="grid" id="homeGrid"></div>
+  <h2 style="margin-top:56px">Отзывы покупателей</h2>
+  <div class="cols">
+    <div class="panel"><p>«Продлевал лицензию вечером в воскресенье – код пришёл, пока я закрывал вкладку с оплатой».</p><span class="muted">Андрей, Москва</span></div>
+    <div class="panel"><p>«Помогли поставить Safe Kids на планшет сына, сама бы не разобралась с настройками».</p><span class="muted">Ольга, Казань</span></div>
+    <div class="panel"><p>«Взяли Small Office Security для офиса на 5 ПК, документы пришли в ЭДО в тот же день».</p><span class="muted">ИП Смирнов, Тверь</span></div>
+  </div>
+</div></section>
+
+<!-- CATALOG -->
+<section class="view" id="v-catalog"><div class="wrap">
+  <h1>Каталог</h1>
+  <p class="muted">7 тарифов Kaspersky. Срок лицензии – 1 год, код приходит на e-mail.</p>
+  <div class="filters" role="group" aria-label="Фильтр по числу устройств">
+    <button class="chip" data-f="all" aria-pressed="true">Все</button>
+    <button class="chip" data-f="small" aria-pressed="false">1–3 устройства</button>
+    <button class="chip" data-f="mid" aria-pressed="false">5 устройств</button>
+    <button class="chip" data-f="big" aria-pressed="false">10 и больше</button>
+  </div>
+  <div class="grid" id="catGrid"></div>
+</div></section>
+
+<!-- PRODUCT (shared template) -->
+<section class="view" id="v-product"><div class="wrap" id="pwrap"></div></section>
+
+<!-- DELIVERY -->
+<section class="view" id="v-delivery"><div class="wrap">
+  <h1>Доставка и оплата</h1>
+  <div class="cols">
+    <div class="panel"><h3>Электронная доставка</h3><p>Код активации и инструкция приходят на e-mail и в личный кабинет в течение минуты после оплаты. Физическая доставка не нужна.</p></div>
+    <div class="panel"><h3>Способы оплаты</h3><p>Банковские карты, в том числе МИР, СБП, SberPay. Для организаций и ИП – оплата по счёту. Электронный чек по 54-ФЗ.</p></div>
+    <div class="panel"><h3>Возврат</h3><p>Если код не активировался по нашей вине, заменим его или вернём деньги в течение 10 дней. Активированный код возврату не подлежит.</p></div>
+  </div>
+</div></section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about"><div class="wrap">
+  <h1>О компании</h1>
+  <p>SoftShop – интернет-магазин лицензионного программного обеспечения отечественного разработчика АО «Лаборатория Касперского». Мы работаем как авторизованный партнёр: получаем коды у официального дистрибьютора, поэтому каждый ключ подлинный и активируется в аккаунте My Kaspersky.</p>
+  <p>Наша задача – чтобы защита устройств покупалась так же просто, как подписка на музыку: быстро, без поддельных ключей и с живой помощью, если что-то не получилось.</p>
+  <div class="cols">
+    <div class="panel"><h3>Гарантии</h3><p>Официальные коды, гарантия активации, помощь специалиста по телефону и в чате.</p></div>
+    <div class="panel"><h3>Команда</h3><p>Тюнин Никита – руководитель проекта.<br>Гарбалы Г.Н. – маркетинг и сайт.</p></div>
+    <div class="panel"><h3>Реквизиты продавца</h3><p>ИП Тюнин Н.А. (учебный проект)<br>ОГРНИП и ИНН – после регистрации<br>info@softshop-store.ru</p></div>
+  </div>
+</div></section>
+
+<!-- DASHBOARD -->
+<section class="view" id="v-dashboard"><div class="wrap">
+  <h1>Информационная панель</h1>
+  <p class="muted">Полезные инструменты для покупателей. Все расчёты выполняются в браузере, данные никуда не отправляются.</p>
+  <div class="gadgets">
+    <div class="gadget">
+      <h3>Когда продлевать лицензию</h3>
+      <label for="g1date">Дата покупки или последнего продления</label>
+      <input type="date" id="g1date">
+      <div style="margin-top:16px"><div class="big" id="g1days">–</div><div class="muted" id="g1text">Укажите дату, чтобы узнать срок</div></div>
+      <div class="meter" aria-hidden="true"><span id="g1bar"></span></div>
+    </div>
+    <div class="gadget">
+      <h3>Подбор тарифа</h3>
+      <label for="g2dev">Сколько устройств нужно защитить</label>
+      <select id="g2dev"><option value="1">1–3</option><option value="5">4–5</option><option value="10">6–10</option></select>
+      <label for="g2kids">Есть дети, которым нужен родительский контроль</label>
+      <select id="g2kids"><option value="0">Нет</option><option value="1">Да</option></select>
+      <label for="g2biz">Устройства</label>
+      <select id="g2biz"><option value="home">Домашние</option><option value="biz">Рабочие компьютеры офиса</option></select>
+      <p style="margin-top:16px"><strong id="g2res"></strong></p>
+      <a class="btn primary" id="g2link" href="#kaspersky-standard">Открыть тариф</a>
+    </div>
+    <div class="gadget">
+      <h3>Проверка надёжности пароля</h3>
+      <label for="g3pw">Введите пароль (он не сохраняется)</label>
+      <input type="password" id="g3pw" autocomplete="off">
+      <div class="meter" aria-hidden="true"><span id="g3bar"></span></div>
+      <p class="muted" id="g3text" style="margin-top:10px">Начните вводить пароль</p>
+    </div>
+    <div class="gadget">
+      <h3>Календарь акций</h3>
+      <div class="cal" id="g4cal"></div>
+      <div style="margin-top:18px" class="muted">Выдано ключей с начала года</div>
+      <div class="big" id="g4count">4 218</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- SURVEY -->
+<section class="view" id="v-survey"><div class="wrap">
+  <h1>Опрос посетителей</h1>
+  <p class="muted">4 вопроса, около минуты. Ответы помогают нам улучшить магазин.</p>
+  <form id="sform" novalidate>
+    <fieldset class="q"><legend>1. Сколько устройств с интернетом у вас в семье?</legend>
+      <label><input type="radio" name="q1" value="1–2"> 1–2</label><label><input type="radio" name="q1" value="3–5"> 3–5</label><label><input type="radio" name="q1" value="6 и больше"> 6 и больше</label></fieldset>
+    <fieldset class="q"><legend>2. Каким антивирусом вы пользуетесь сейчас?</legend>
+      <label><input type="radio" name="q2" value="Kaspersky"> Kaspersky</label><label><input type="radio" name="q2" value="Другой платный"> Другой платный</label><label><input type="radio" name="q2" value="Бесплатный или встроенный"> Бесплатный или встроенный</label><label><input type="radio" name="q2" value="Никаким"> Никаким</label></fieldset>
+    <fieldset class="q"><legend>3. Что для вас важнее всего при покупке?</legend>
+      <label><input type="radio" name="q3" value="Цена"> Цена</label><label><input type="radio" name="q3" value="Скорость получения кода"> Скорость получения кода</label><label><input type="radio" name="q3" value="Помощь с установкой"> Помощь с установкой</label><label><input type="radio" name="q3" value="Гарантия подлинности"> Гарантия подлинности</label></fieldset>
+    <fieldset class="q"><legend>4. Откуда вы узнали о SoftShop?</legend>
+      <label><input type="radio" name="q4" value="Поиск Яндекса"> Поиск Яндекса</label><label><input type="radio" name="q4" value="ВКонтакте или Max"> ВКонтакте или Max</label><label><input type="radio" name="q4" value="Маркетплейс"> Маркетплейс</label><label><input type="radio" name="q4" value="Рекомендация знакомых"> Рекомендация знакомых</label></fieldset>
+    <button class="btn primary" type="submit">Отправить ответы</button>
+    <div class="notice" id="snote" hidden></div>
+  </form>
+  <div class="results" id="sres" hidden>
+    <h2 style="margin-top:32px">Результаты опроса</h2>
+    <p class="muted" id="stotal"></p>
+    <div id="sbars"></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div>© 2026 SoftShop · ИП Тюнин Н.А. · учебный прототип, оплата не подключена</div>
+  <div><a href="#delivery">Доставка и оплата</a> · <a href="#about">Реквизиты</a> · <a href="#survey">Опрос</a></div>
+</div></footer>
+
+<dialog id="cart"><div class="dlg">
+  <h2 style="font-size:22px">Корзина</h2>
+  <div id="citems"></div>
+  <p style="margin-top:14px"><strong>Итого: <span id="ctotal">0 ₽</span></strong></p>
+  <div id="cmsg" class="notice" hidden></div>
+  <div class="buyrow"><button class="btn primary" id="checkout">Оформить заказ</button><button class="btn ghost" id="cclose">Продолжить покупки</button></div>
+</div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P=[
+ {id:'kaspersky-standard',name:'Kaspersky Standard',dev:3,price:1590,color:'#00A88E',seg:'small',hit:true,desc:'Базовая защита от вирусов, фишинга и мошеннических сайтов, ускорение работы устройства.',fx:'Антивирус, защита платежей, блокировка фишинга, оптимизация'},
+ {id:'kaspersky-plus',name:'Kaspersky Plus',dev:5,price:2790,color:'#2F6F8F',seg:'mid',desc:'Всё из Standard плюс безлимитный VPN и проверка утечек данных.',fx:'Standard + безлимитный VPN, проверка утечек, менеджер паролей'},
+ {id:'kaspersky-premium',name:'Kaspersky Premium',dev:5,price:3990,color:'#263238',seg:'mid',desc:'Максимальная защита: удалённая техподдержка, защита личности, приоритетная помощь.',fx:'Plus + удалённая помощь эксперта, защита личных данных, приоритетная поддержка'},
+ {id:'kaspersky-premium-family',name:'Premium для семьи',dev:10,price:5490,color:'#5B4B8A',seg:'big',desc:'Premium на 10 устройств и годовая подписка Safe Kids для детей.',fx:'Premium на 10 устройств + Safe Kids'},
+ {id:'kaspersky-safe-kids',name:'Kaspersky Safe Kids',dev:1,price:990,color:'#E0A030',seg:'small',unit:'1 аккаунт',desc:'Родительский контроль: время в приложениях, безопасный поиск, геолокация ребёнка.',fx:'Расписание, фильтр сайтов, GPS-трекинг, отчёты родителям'},
+ {id:'kaspersky-vpn',name:'VPN Secure Connection',dev:5,price:1490,color:'#3F8F6F',seg:'mid',desc:'Безопасное соединение в публичных сетях Wi-Fi без ограничений трафика.',fx:'Шифрование трафика, автоматическое включение в открытых сетях'},
+ {id:'ksos',name:'Small Office Security',dev:6,price:14900,color:'#4A5A60',seg:'big',unit:'5 ПК + 1 сервер',desc:'Защита небольшого офиса: компьютеры, файловый сервер, мобильные устройства сотрудников.',fx:'Защита ПК и сервера, шифрование, резервное копирование, облачная консоль'}];
+const rub=n=>n.toLocaleString('ru-RU')+' ₽';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function devLabel(p){return p.unit||(p.dev+' устройств'+(p.dev===3?'а':''));}
+function card(p){
+  const icons='<i></i>'.repeat(Math.min(p.dev,6));
+  return `<article class="card"><a class="name" href="#${p.id}"><div class="box" style="background:${p.color}"><span>${esc(p.name.replace('Kaspersky ',''))}</span><span style="font-size:13px;font-weight:500">1 год</span></div></a>
+  <h3><a class="name" href="#${p.id}">${esc(p.name)}</a></h3><div class="devices">${icons}<span>${esc(devLabel(p))}</span></div>
+  <p class="muted" style="font-size:14px;margin:0">${esc(p.desc)}</p>
+  <div class="row"><span class="price">${rub(p.price)}</span><button class="btn primary" data-buy="${p.id}">Купить</button></div></article>`;}
+function renderGrids(f='all'){
+  document.getElementById('homeGrid').innerHTML=P.filter(p=>['kaspersky-standard','kaspersky-plus','kaspersky-premium'].includes(p.id)).map(card).join('');
+  document.getElementById('catGrid').innerHTML=P.filter(p=>f==='all'||p.seg===f).map(card).join('');
+}
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');renderGrids(b.dataset.f);}));
+function renderProduct(p){
+  document.getElementById('pwrap').innerHTML=`<div class="crumbs"><a href="#home">Главная</a> / <a href="#catalog">Каталог</a> / ${esc(p.name)}</div>
+  <div class="pgrid"><div class="box pbox" style="background:${p.color}"><span>${esc(p.name)}</span><span style="font-size:15px;font-weight:500">1 год</span></div>
+  <div><h1 style="font-size:38px">${esc(p.name)}</h1><p>${esc(p.desc)}</p><div class="price" style="font-size:34px">${rub(p.price)}</div>
+  <table class="spec"><tr><td>Устройства</td><td>${esc(devLabel(p))}</td></tr><tr><td>Срок лицензии</td><td>1 год</td></tr><tr><td>Возможности</td><td>${esc(p.fx)}</td></tr><tr><td>Платформы</td><td>Windows, macOS, Android, iOS</td></tr><tr><td>Способ доставки</td><td>Код активации на e-mail за 1 минуту</td></tr><tr><td>Активация</td><td>В приложении Kaspersky или в аккаунте My Kaspersky</td></tr><tr><td>Гарантия</td><td>Замена кода или возврат денег, если код не активировался</td></tr></table>
+  <div class="buyrow"><button class="btn primary" data-buy="${p.id}">Добавить в корзину</button><button class="btn ghost" data-one="${p.id}">Купить в 1 клик</button></div></div></div>`;
+}
+// router
+const views=['home','catalog','delivery','about','dashboard','survey'];
+function route(){
+  const h=(location.hash||'#home').slice(1);
+  const prod=P.find(p=>p.id===h);
+  const v=prod?'product':(views.includes(h)?h:'home');
+  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  if(prod){renderProduct(prod);document.title=prod.name+' – купить ключ | SoftShop';}
+  else document.title='SoftShop – лицензионные антивирусы Kaspersky';
+  document.querySelectorAll('nav.menu a').forEach(a=>{ if(a.getAttribute('href')==='#'+(prod?'catalog':v)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');});
+  document.getElementById('menu').classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+document.getElementById('burger').addEventListener('click',e=>{const m=document.getElementById('menu');const o=m.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',String(o));});
+// cart
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem('ss-cart')||'[]')}catch(e){cart=[]}
+function saveCart(){try{localStorage.setItem('ss-cart',JSON.stringify(cart))}catch(e){} document.getElementById('ccount').textContent=cart.length;}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>el.style.display='none',2200);}
+function openCart(msg){
+  document.getElementById('citems').innerHTML=cart.length?cart.map((id,i)=>{const p=P.find(x=>x.id===id);return `<div class="citem"><span>${esc(p.name)}</span><span>${rub(p.price)} <button data-rm="${i}" aria-label="Убрать ${esc(p.name)}">Убрать</button></span></div>`}).join(''):'<p class="muted">Корзина пуста. Выберите тариф в каталоге.</p>';
+  document.getElementById('ctotal').textContent=rub(cart.reduce((s,id)=>s+P.find(x=>x.id===id).price,0));
+  const m=document.getElementById('cmsg'); m.hidden=!msg; if(msg)m.textContent=msg;
+  const d=document.getElementById('cart'); if(!d.open)d.showModal();
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-buy]'); if(b){cart.push(b.dataset.buy);saveCart();toast('Добавлено в корзину');}
+  const o=e.target.closest('[data-one]'); if(o){cart=[o.dataset.one];saveCart();openCart();}
+  const r=e.target.closest('[data-rm]'); if(r){cart.splice(+r.dataset.rm,1);saveCart();openCart();}
+});
+document.getElementById('cartbtn').addEventListener('click',()=>openCart());
+document.getElementById('cclose').addEventListener('click',()=>document.getElementById('cart').close());
+document.getElementById('checkout').addEventListener('click',()=>{ if(!cart.length){openCart('Добавьте хотя бы один тариф.');return;} openCart('Это прототип: приём оплаты через ЮKassa и автоматическая выдача кодов подключаются на этапе «Автоматизация». Заказ не создан, деньги не списываются.');});
+// hero demo
+(function(){const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let t=0;const k=document.getElementById('demoKey'),tm=document.getElementById('demoTimer');
+ function gen(){let s='';for(let i=0;i<20;i++){s+=ch[Math.floor(Math.random()*ch.length)];if(i%5===4&&i<19)s+='-';}return s;}
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce){k.textContent=gen();tm.textContent='Код доставлен за 47 секунд';return;}
+ const iv=setInterval(()=>{t++; if(t<6){tm.textContent='Код формируется… '+(t*9)+' с';} else {k.textContent=gen();tm.textContent='Код доставлен за 47 секунд';clearInterval(iv);}},500);})();
+// gadget 1
+const g1=document.getElementById('g1date');
+function g1run(){ if(!g1.value){return;} const st=new Date(g1.value), end=new Date(st); end.setFullYear(end.getFullYear()+1);
+ const days=Math.ceil((end-new Date())/864e5); const big=document.getElementById('g1days'),tx=document.getElementById('g1text');
+ big.textContent=days>0?days:'0'; tx.textContent=days>30?`дней до окончания (${end.toLocaleDateString('ru-RU')}). Напомним за 30 дней.`:days>0?`дней до окончания – пора продлить, скидка 10 % на продление.`:'Лицензия истекла – устройства без защиты. Продлите сейчас.';
+ big.style.color=days>30?'':'var(--alert)'; document.getElementById('g1bar').style.width=Math.max(0,Math.min(100,days/365*100))+'%';}
+g1.addEventListener('input',g1run);
+// gadget 2
+function g2run(){const d=+g2dev.value,k=+g2kids.value,b=g2biz.value; let id;
+ if(b==='biz')id='ksos'; else if(d===10||(k&&d>=5))id='kaspersky-premium-family'; else if(d===5)id='kaspersky-plus'; else id='kaspersky-standard';
+ const p=P.find(x=>x.id===id); document.getElementById('g2res').textContent=`Рекомендуем: ${p.name} – ${rub(p.price)}`+(k&&id==='kaspersky-standard'?' + Safe Kids за 990 ₽':''); document.getElementById('g2link').href='#'+id;}
+const g2dev=document.getElementById('g2dev'),g2kids=document.getElementById('g2kids'),g2biz=document.getElementById('g2biz');
+[g2dev,g2kids,g2biz].forEach(e=>e.addEventListener('change',g2run)); g2run();
+// gadget 3
+document.getElementById('g3pw').addEventListener('input',e=>{const v=e.target.value;let s=0;
+ if(v.length>=8)s++; if(v.length>=12)s++; if(/[a-zа-я]/.test(v)&&/[A-ZА-Я]/.test(v))s++; if(/\d/.test(v))s++; if(/[^\wа-яё]/i.test(v))s++;
+ const lv=['Очень слабый','Слабый','Средний','Хороший','Надёжный','Очень надёжный'][s]; document.getElementById('g3bar').style.width=(s/5*100)+'%';
+ document.getElementById('g3bar').style.background=s<2?'var(--alert)':s<4?'#E0A030':'var(--teal)';
+ document.getElementById('g3text').textContent=v?`${lv}. `+(s<4?'Используйте 12+ символов, буквы разного регистра, цифры и знаки.':'Храните его в менеджере паролей Kaspersky Plus.'):'Начните вводить пароль';});
+// gadget 4
+(function(){const now=new Date(),y=now.getFullYear();const ev=[['1 сентября','Скидка 15 % на Safe Kids',new Date(y,8,1)],['«Чёрная пятница»','Комплект антивирус + VPN −20 %',new Date(y,10,27)],['Новый год','Premium для семьи – подарочный сертификат',new Date(y,11,20)],['День защиты данных','Бесплатная проверка утечек',new Date(y+1,0,28)]];
+ document.getElementById('g4cal').innerHTML=ev.map(e=>`<b>${esc(e[0])}</b><span>${esc(e[1])}${e[2]<now?' <span class="muted">(прошла)</span>':''}</span>`).join('');})();
+// survey
+const QS={q1:'Устройств в семье',q2:'Текущий антивирус',q3:'Главное при покупке',q4:'Источник'};
+let db=null, rows=[];
+function renderResults(){ if(!rows.length)return; const res=document.getElementById('sres'); res.hidden=false;
+ document.getElementById('stotal').textContent='Всего ответов: '+rows.length;
+ const out=[]; for(const q in QS){const cnt={}; rows.forEach(r=>{if(r[q])cnt[r[q]]=(cnt[r[q]]||0)+1;});
+  out.push(`<h3 style="margin-top:18px">${QS[q]}</h3>`+Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="r"><div><span>${esc(k)}</span><span>${Math.round(v/rows.length*100)} %</span></div><div class="meter"><span style="width:${v/rows.length*100}%"></span></div></div>`).join(''));}
+ document.getElementById('sbars').innerHTML=out.join('');}
+document.getElementById('sform').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const a={};let miss=[];
+ for(const q in QS){const v=f.get(q); if(!v)miss.push(q.slice(1)); else a[q]=v;}
+ const n=document.getElementById('snote'); n.hidden=false;
+ if(miss.length){n.textContent='Ответьте на вопросы № '+miss.join(', ')+'.';return;}
+ a.at=new Date().toISOString();
+ if(db){ try{ await db.collection('survey').add(a); n.textContent='Ответы сохранены. Спасибо!'; e.target.reset(); return; }catch(err){} }
+ try{const loc=JSON.parse(localStorage.getItem('ss-survey')||'[]');loc.push(a);localStorage.setItem('ss-survey',JSON.stringify(loc));rows=rows.concat([a]);renderResults();n.textContent='Ответы сохранены в этом браузере. Спасибо!';e.target.reset();}
+ catch(err){n.textContent='Не удалось сохранить ответы: браузер запретил хранение данных. Разрешите cookies и хранилище для этой страницы и отправьте ещё раз.';}
+});
+try{const loc=JSON.parse(localStorage.getItem('ss-survey')||'[]'); if(loc.length&&!db){rows=loc;renderResults();}}catch(e){}
+renderGrids(); saveCart(); route();
+</script>
+</body>
+</html>
